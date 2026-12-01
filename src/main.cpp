@@ -1,29 +1,35 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
+#include "constants.h"
+#include "ray.h"
 
 int main()
 {
-    // create the window
-    sf::RenderWindow window(sf::VideoMode({800, 600}), "My window");
+    sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "My window");
 
-    // run the program as long as the window is open
     while (window.isOpen())
     {
-        // check all the window's events that were triggered since the last iteration of the loop
         while (const std::optional event = window.pollEvent())
         {
-            // "close requested" event: we close the window
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
 
-        // clear the window with black color
-        window.clear(sf::Color::Black);
+        //window.clear(sf::Color::Black);
 
-        // draw everything here...
-        // window.draw(...);
+        for (int i = 0; i < RAY_COUNT; i++){
+            Ray ray;
+            ray.random_ray();
+            sf::CircleShape circle(RADIUS);
 
-        // end the current frame
+            circle.setPosition({ray.render_cords[0] - RADIUS, ray.render_cords[1] - RADIUS});
+
+            circle.setFillColor(sf::Color(ray.color[0], ray.color[1], ray.color[2]));
+
+            window.draw(circle);
+            }
+
+
         window.display();
     }
 }

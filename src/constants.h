@@ -1,0 +1,13 @@
+#include <vector>
+#pragma once
+
+extern unsigned int WIDTH;
+extern unsigned int HEIGHT;
+extern float VIEWPORT_WIDTH;
+extern float VIEWPORT_HEIGHT;
+extern float FOCAL_LENGTH;
+
+extern std::vector<float> CAMERA;
+
+extern int RAY_COUNT;
+extern int RADIUS;
