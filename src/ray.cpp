@@ -10,7 +10,7 @@
 std::vector<float> origin = {0,0,0};
 
 bool Ray::get_render_cords(float x, float y, float z){
-    if (z < 0.0f){
+    if (z <= 0.0f){
         return false;
     }
     float view_x = x / z * FOCAL_LENGTH;
@@ -32,16 +32,11 @@ bool Ray::get_render_cords(float x, float y, float z){
 
 
 void Ray::random_ray(){
-    // There is no need for negative z, because its opposite direction from camera than viewport
-    float x = -1.0 + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/(1.0-(-1.0))));
-    float y = -1.0 + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/(1.0-(-1.0))));
-    float z = 0.0 + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/(1.0)));
+    float x = -VIEWPORT_WIDTH/2.0f + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/VIEWPORT_WIDTH));
+    float y = -VIEWPORT_HEIGHT/2.0f + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/VIEWPORT_HEIGHT));
+    float z = FOCAL_LENGTH;
 
-    while (x*x + y*y + z*z > 1.0 || !get_render_cords(x, y, z)){
-        x = -1.0 + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/(1.0-(-1.0))));
-        y = -1.0 + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/(1.0-(-1.0))));
-        z = 0.0 + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/(1.0)));
-    }
+    get_render_cords(x, y, z);
 
     direction = {x, y, z};
     color = {255.0f *render_cords[0]/WIDTH, 255.0f *render_cords[1]/HEIGHT, 128.0f};

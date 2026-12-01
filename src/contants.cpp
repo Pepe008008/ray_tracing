@@ -9,6 +9,6 @@ float VIEWPORT_WIDTH = VIEWPORT_HEIGHT * WIDTH / HEIGHT;
 float FOCAL_LENGTH = 1.0;
 
 int RAY_COUNT = 10;
-int RADIUS = 5;
+int RADIUS = 1;
 
 std::vector<float> CAMERA = {0, 0, 0};
