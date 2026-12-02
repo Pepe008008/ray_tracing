@@ -2,9 +2,9 @@
 #include <SFML/Graphics.hpp>
 #include <cstdlib>
 #include <vector>
-#include <cmath>
 #include "constants.h"
 #include "ray.h"
+#include "math.h"
 
 bool Ray::get_render_cords(float x, float y, float z){
     if (z <= 0.0f){
@@ -27,20 +27,7 @@ bool Ray::get_render_cords(float x, float y, float z){
     return true;
 }
 
-float Ray::get_norm(){
-    float dx, dy, dz;
-    dx = direction[0] - origin[0];
-    dy = direction[1] - origin[1];
-    dz = direction[2] - origin[2];
-    return sqrt(dx*dx + dy*dy + dz*dz);
-}
 
-void Ray::normalize(){
-    float norm = get_norm();
-    for (int i = 0; i < 3; i++){
-        direction[i] = origin[i] + (direction[i] - origin[i])/norm;
-    }
-}
 
 
 void Ray::random_ray(){
@@ -55,12 +42,8 @@ void Ray::random_ray(){
         valid_render_cords = get_render_cords(x, y, z);
     }
 
-    direction = {x, y, z};
-    normalize();
+    direction = normalize({x, y, z});
 
-    float y_comb = 0.5*direction[1] + 1.0;
-    color = {0.0f, 0.0f, 0.0f};
-    for (int i = 0; i < 3; i++){
-        color[i] = (1.0-y_comb)*GRADIENT_START[i] + y_comb*GRADIENT_END[i];
-    }
+    float y_comb = 0.5*direction[1] + FOCAL_LENGTH/VIEWPORT_HEIGHT;
+    color = add(multiplyc(GRADIENT_START, 1.0-y_comb), multiplyc(GRADIENT_END, y_comb));
 }

@@ -11,8 +11,6 @@ struct Ray
 
     public:
         void random_ray();
-        float get_norm();
-        void normalize();
 
     private:
         bool get_render_cords(float x, float y, float z);
