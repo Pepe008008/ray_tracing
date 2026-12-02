@@ -12,3 +12,6 @@ int RAY_COUNT = 10;
 int RADIUS = 1;
 
 std::vector<float> CAMERA = {0, 0, 0};
+
+std::vector<float> GRADIENT_START = {232, 253, 255};
+std::vector<float> GRADIENT_END = {0, 128, 255};

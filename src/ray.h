@@ -3,7 +3,7 @@
 
 struct Ray
 {
-    std::vector<float> origin;
+    std::vector<float> origin = {0.0, 0.0, 0.0};
     std::vector<float> direction;
     std::vector<float> color;
 
@@ -11,6 +11,8 @@ struct Ray
 
     public:
         void random_ray();
+        float get_norm();
+        void normalize();
 
     private:
         bool get_render_cords(float x, float y, float z);

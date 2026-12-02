@@ -2,12 +2,9 @@
 #include <SFML/Graphics.hpp>
 #include <cstdlib>
 #include <vector>
+#include <cmath>
 #include "constants.h"
 #include "ray.h"
-
-
-
-std::vector<float> origin = {0,0,0};
 
 bool Ray::get_render_cords(float x, float y, float z){
     if (z <= 0.0f){
@@ -30,14 +27,40 @@ bool Ray::get_render_cords(float x, float y, float z){
     return true;
 }
 
+float Ray::get_norm(){
+    float dx, dy, dz;
+    dx = direction[0] - origin[0];
+    dy = direction[1] - origin[1];
+    dz = direction[2] - origin[2];
+    return sqrt(dx*dx + dy*dy + dz*dz);
+}
+
+void Ray::normalize(){
+    float norm = get_norm();
+    for (int i = 0; i < 3; i++){
+        direction[i] = origin[i] + (direction[i] - origin[i])/norm;
+    }
+}
+
 
 void Ray::random_ray(){
     float x = -VIEWPORT_WIDTH/2.0f + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/VIEWPORT_WIDTH));
     float y = -VIEWPORT_HEIGHT/2.0f + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/VIEWPORT_HEIGHT));
     float z = FOCAL_LENGTH;
 
-    get_render_cords(x, y, z);
+    bool valid_render_cords = false;
+    while (!valid_render_cords){
+        x = -VIEWPORT_WIDTH/2.0f + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/VIEWPORT_WIDTH));
+        y = -VIEWPORT_HEIGHT/2.0f + static_cast <float> (rand()) /( static_cast <float> (RAND_MAX/VIEWPORT_HEIGHT));
+        valid_render_cords = get_render_cords(x, y, z);
+    }
 
     direction = {x, y, z};
-    color = {255.0f *render_cords[0]/WIDTH, 255.0f *render_cords[1]/HEIGHT, 128.0f};
+    normalize();
+
+    float y_comb = 0.5*direction[1] + 1.0;
+    color = {0.0f, 0.0f, 0.0f};
+    for (int i = 0; i < 3; i++){
+        color[i] = (1.0-y_comb)*GRADIENT_START[i] + y_comb*GRADIENT_END[i];
+    }
 }

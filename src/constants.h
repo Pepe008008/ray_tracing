@@ -11,3 +11,6 @@ extern std::vector<float> CAMERA;
 
 extern int RAY_COUNT;
 extern int RADIUS;
+
+extern std::vector<float> GRADIENT_START;
+extern std::vector<float> GRADIENT_END;
