@@ -5,6 +5,8 @@
 
 int main()
 {
+    initialize_objects();
+    
     sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "My window");
 
     while (window.isOpen())

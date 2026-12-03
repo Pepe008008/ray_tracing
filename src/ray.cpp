@@ -44,6 +44,21 @@ void Ray::random_ray(){
 
     direction = normalize({x, y, z});
 
+    float min_distance = 1e6;
+    bool intersection_exist = false;
+    for (std::unique_ptr<Object>& object : objects){
+        float dist = object->intersect(CAMERA, direction);
+        if (dist > 0.0f && dist < min_distance){
+            min_distance = dist;
+            color = object->color;
+            intersection_exist = true;
+        }
+    }
+
+    if (intersection_exist){
+        return;
+    }
+
     float y_comb = 0.5*direction[1] + FOCAL_LENGTH/VIEWPORT_HEIGHT;
     color = add(multiplyc(GRADIENT_START, 1.0-y_comb), multiplyc(GRADIENT_END, y_comb));
 }

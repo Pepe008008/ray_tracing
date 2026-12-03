@@ -1,4 +1,5 @@
 #include <vector>
+#include "object.h"
 #pragma once
 
 extern unsigned int WIDTH;
@@ -14,3 +15,6 @@ extern int RADIUS;
 
 extern std::vector<float> GRADIENT_START;
 extern std::vector<float> GRADIENT_END;
+
+extern std::vector<std::unique_ptr<Object>> objects;
+void initialize_objects();

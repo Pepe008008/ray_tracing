@@ -1,11 +1,14 @@
 CXX = g++
-CXXFLAGS = -std=c++20 -Wall -Wextra -O2 -Iinclude
+CXXFLAGS = -std=c++20 -Wall -Wextra -O2 -Iinclude -MMD -MP
 LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system
 
 SRC = $(wildcard src/*.cpp)
 OBJ = $(SRC:.cpp=.o)
+DEP = $(OBJ:.o=.d)
 
 TARGET = raytracer
+
+.PHONY: all clean
 
 all: $(TARGET)
 
@@ -15,7 +18,7 @@ $(TARGET): $(OBJ)
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-clean:
-	rm -f $(OBJ) $(TARGET)
+-include $(DEP)
 
-.PHONY: all clean
+clean:
+	rm -f $(OBJ) $(DEP) $(TARGET)
