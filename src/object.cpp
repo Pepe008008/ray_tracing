@@ -1,13 +1,37 @@
 #include "object.h"
 #include "math.h"
+#include "ray.h"
 #include <cmath>
+#include <vector>
 
-Object::Object(std::vector<float> position, std::vector<float> color) : position(position), color(color){}
+Object::Object(std::vector<float> position, std::vector<float> albedo) : position(position), albedo(albedo){}
 
-Sphere::Sphere(std::vector<float> position, std::vector<float> color, float radius) : Object(position, color), radius(radius){}
+std::pair<bool, std::vector<float>> Object::intersect_point(std::vector<float> origin,  std::vector<float> direction){
+    float t = intersect(origin, direction);
+    bool intersection_exist = true;
+    if (t <= 0){
+        intersection_exist = false;
+    }
+    return {intersection_exist, add(origin, multiplyc(direction, t))};
+}
 
-std::vector<float> Sphere::reflect(std::vector<float> origin, std::vector<float> direction){
-    return {0.0f,0.0f,0.0f};
+float Object::intersect_dist(std::vector<float> origin, std::vector<float> direction){
+    std::pair<bool, std::vector<float>> intersection_result = intersect_point(origin, direction);
+    if (!intersection_result.first){
+        return -1.0f;
+    } 
+
+    return norm(sub(origin, intersection_result.second));
+}
+
+Sphere::Sphere(std::vector<float> position, std::vector<float> albedo, float radius) : Object(position, albedo), radius(radius){}
+
+Vector Sphere::reflect_norm(std::vector<float> origin, std::vector<float> direction){
+    std::vector<float> impact_point = intersect_point(origin, direction).second;
+    std::vector<float> norm_direction = sub(impact_point, position);
+    Vector reflect_vector(impact_point, norm_direction);
+    return reflect_vector;
+
 }
 
 float Sphere::intersect(std::vector<float> origin, std::vector<float> direction){
@@ -27,11 +51,11 @@ float Sphere::intersect(std::vector<float> origin, std::vector<float> direction)
     float t2 = (-b + sqrt(discriminant)) / (2.0f * a);
 
     if (t1 >= 0.0f) {
-        return norm(multiplyc(direction, t1));
+        return t1;
     }
 
     if (t2 >= 0.0f) {
-        return norm(multiplyc(direction, t2));
+        return t2;
     }
 
     return -1.0f;
