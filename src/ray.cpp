@@ -22,7 +22,7 @@ bool Ray::get_render_cords(float x, float y, float z){
     view_x *= WIDTH / VIEWPORT_WIDTH;
     view_y *= HEIGHT / VIEWPORT_HEIGHT;
 
-    if (view_x < 0 || WIDTH < view_x || view_y < 0 || HEIGHT < view_y){
+    if (view_x < 0.0f || WIDTH < view_x || view_y < 0.0f || HEIGHT < view_y){
         return false;
     } 
 
@@ -113,8 +113,8 @@ std::vector<float> Ray::simulate_ray(int reflect, std::vector<float> albedo, Vec
                 sub_color = {0.0f ,0.0f, 0.0f};
             }
             else{
-                normal = intersection_object->reflect_norm(ray.origin, ray.direction);
-                sub_color = simulate_ray(reflect+1, intersection_object->albedo, normal);
+                Vector new_normal = intersection_object->reflect_norm(ray.origin, ray.direction);
+                sub_color = simulate_ray(reflect+1, intersection_object->albedo, new_normal);
             }
         }
 

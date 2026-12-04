@@ -22,3 +22,6 @@ extern std::vector<float> GRADIENT_END;
 
 extern std::vector<std::unique_ptr<Object>> objects;
 void initialize_objects();
+
+extern int FILTER_SIZE;
+extern int FILTER_FREQUENCY;

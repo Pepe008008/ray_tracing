@@ -27,5 +27,7 @@ std::vector<std::unique_ptr<Object>> objects;
 void initialize_objects(){
     objects.push_back(std::make_unique<Sphere>(std::vector<float>{0.0f,0.0f,10.0f}, std::vector<float>{1.0f, 0.0f, 0.0f}, 6.0f));
     objects.push_back(std::make_unique<Sphere>(std::vector<float>{5.0f,0.0f,10.0f}, std::vector<float>{0.0f, 1.0f, 0.0f}, 6.0f));
-
 }
+
+int FILTER_SIZE = 2;
+int FILTER_FREQUENCY = 1000;

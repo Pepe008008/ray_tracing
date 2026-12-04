@@ -4,6 +4,7 @@
 #include <algorithm>
 #include "constants.h"
 #include "ray.h"
+#include "filter.h"
 
 int main()
 {
@@ -14,8 +15,7 @@ int main()
 
     window.clear(sf::Color::Black);
 
-    const std::size_t pixel_count =
-        static_cast<std::size_t>(WIDTH) * HEIGHT;
+    const std::size_t pixel_count = static_cast<std::size_t>(WIDTH) * HEIGHT;
 
     std::vector<std::vector<float>> color_sum(pixel_count, std::vector{0.0f, 0.0f, 0.0f});
 
@@ -29,6 +29,8 @@ int main()
 
     sf::Texture texture({WIDTH, HEIGHT});
     sf::Sprite sprite(texture);
+
+    //int filter_iter = 0;
 
     while (window.isOpen())
     {
@@ -74,6 +76,21 @@ int main()
             pixels[pixel_index + 1] = static_cast<int>(std::clamp(color_sum[index][1] / n, 0.0f, 255.0f));
             pixels[pixel_index + 2] = static_cast<int>(std::clamp(color_sum[index][2] / n, 0.0f, 255.0f));
         }
+
+        /*/filter_iter++;
+        if (filter_iter >= FILTER_FREQUENCY){
+            filter(color_sum);
+            filter_iter = 0;
+
+            for (int i = 0; i < (int)color_sum.size(); i++){
+                int pixel_index = 4*i;
+                float n = static_cast<float>(sample_count[i]);
+
+                pixels[pixel_index] = static_cast<int>(std::clamp(color_sum[i][0] / n, 0.0f, 255.0f));
+                pixels[pixel_index + 1] = static_cast<int>(std::clamp(color_sum[i][1] / n, 0.0f, 255.0f));
+                pixels[pixel_index + 2] = static_cast<int>(std::clamp(color_sum[i][2] / n, 0.0f, 255.0f));
+            }
+        }/*/
 
         texture.update(pixels.data());
 
