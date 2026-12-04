@@ -15,7 +15,7 @@ float FOCAL_LENGTH = 1.0;
 int RAY_COUNT = 1000;
 int SAMPLES = 5;
 int RADIUS = 2;
-int REFLECTIONS = 4;
+int REFLECTIONS = 2;
 
 std::vector<float> CAMERA = {0, 0, 0};
 
@@ -25,7 +25,7 @@ std::vector<float> GRADIENT_END = {232, 253, 255};
 std::vector<std::unique_ptr<Object>> objects;
 
 void initialize_objects(){
-    objects.push_back(std::make_unique<Sphere>(std::vector<float>{0.0f,0.0f,10.0f}, std::vector<float>{255.0f, 0.0f, 0.0f}, 3.0f));
-    objects.push_back(std::make_unique<Sphere>(std::vector<float>{5.0f,0.0f,10.0f}, std::vector<float>{0.0f, 255.0f, 0.0f}, 3.0f));
+    objects.push_back(std::make_unique<Sphere>(std::vector<float>{0.0f,0.0f,10.0f}, std::vector<float>{1.0f, 0.0f, 0.0f}, 6.0f));
+    objects.push_back(std::make_unique<Sphere>(std::vector<float>{5.0f,0.0f,10.0f}, std::vector<float>{0.0f, 1.0f, 0.0f}, 6.0f));
 
 }

@@ -120,11 +120,16 @@ std::vector<float> Ray::simulate_ray(int reflect, std::vector<float> albedo, Vec
 
         else{
             sub_color = {0.0f, 0.0f, 0.0f};
-            if (ray.direction[1] != 0.0f){
-                float y_comb = 0.5f * (ray.direction[1] + 1.0f);
+            float y_comb = 0.5f * (ray.direction[1] + 1.0f);
+
+            if (ray.direction[0] >= 0.0f && ray.direction[1] <= 0.0f){
+                sub_color = {255,255,255};
+            }
+            if (reflect == 0){
                 sub_color = add(multiplyc(GRADIENT_START, 1.0-y_comb), multiplyc(GRADIENT_END, y_comb));
             }
         }
+        
         sub_color = multiplyv(albedo, sub_color);
         result_color = add(result_color, sub_color);
     }
