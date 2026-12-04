@@ -3,6 +3,8 @@
 #include <vector>
 #include <memory>
 
+float EPSILON = 0.00000001f;
+
 unsigned int WIDTH = 1280;
 unsigned int HEIGHT = 720;
 
@@ -10,9 +12,10 @@ float VIEWPORT_HEIGHT = 2.0;
 float VIEWPORT_WIDTH = VIEWPORT_HEIGHT * WIDTH / HEIGHT;
 float FOCAL_LENGTH = 1.0;
 
-int RAY_COUNT = 10;
+int RAY_COUNT = 1000;
+int SAMPLES = 5;
 int RADIUS = 2;
-int REFLECTIONS = 8;
+int REFLECTIONS = 4;
 
 std::vector<float> CAMERA = {0, 0, 0};
 

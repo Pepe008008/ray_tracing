@@ -10,3 +10,4 @@ std::vector<float> multiplyv(std::vector<float> v, std::vector<float> u);
 std::vector<float> add(std::vector<float> v, std::vector<float> u);
 std::vector<float> sub(std::vector<float> v, std::vector<float> u);
 float dot(std::vector<float> v, std::vector<float> u);
+std::vector<float> cross(std::vector<float> v, std::vector<float> u);

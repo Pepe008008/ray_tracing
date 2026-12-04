@@ -69,3 +69,12 @@ float dot(std::vector<float> v, std::vector<float> u){
     }
     return sum;
 }
+
+std::vector<float> cross(std::vector<float> v, std::vector<float> u){
+    std::vector<float> result = {0.0f, 0.0f, 0.0f};
+    result[0] = v[1]*u[2] - v[2]*u[1];
+    result[1] = v[2]*u[0] - v[0]*u[2];
+    result[2] = v[0]*u[1] - v[1]*u[0];
+
+    return result;
+}

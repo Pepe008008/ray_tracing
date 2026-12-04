@@ -9,25 +9,27 @@ int main()
     
     sf::RenderWindow window(sf::VideoMode({WIDTH, HEIGHT}), "My window");
 
+
+    window.clear(sf::Color::Black);
+
     while (window.isOpen())
     {
-        /*/while (const std::optional event = window.pollEvent())
+        while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
-        }/*/
-        sf::Event event;
+        }
+        /*/sf::Event event;
         while (window.pollEvent(event))
         {
             if (event.type == sf::Event::Closed)
                 window.close();
-        }
+        }/*/
 
-        //window.clear(sf::Color::Black);
 
         for (int i = 0; i < RAY_COUNT; i++){
             Ray ray;
-            ray.random_ray();
+            ray.simulate_ray();
             sf::CircleShape circle(RADIUS);
 
             circle.setPosition({ray.render_cords[0] - RADIUS, ray.render_cords[1] - RADIUS});

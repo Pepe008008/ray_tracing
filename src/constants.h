@@ -2,6 +2,8 @@
 #include "object.h"
 #pragma once
 
+extern float EPSILON;
+
 extern unsigned int WIDTH;
 extern unsigned int HEIGHT;
 extern float VIEWPORT_WIDTH;
@@ -11,6 +13,7 @@ extern float FOCAL_LENGTH;
 extern std::vector<float> CAMERA;
 
 extern int RAY_COUNT;
+extern int SAMPLES;
 extern int RADIUS;
 extern int REFLECTIONS;
 
